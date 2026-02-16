@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /devices/{deviceId} {
+      // Temporary development mode to allow app progress while auth setup is pending.
+      // Replace with authenticated rules before production release.
+      allow read: if true;
+      allow create: if request.resource.data.imei is string
+        && request.resource.data.status in ['scanned', 'waiting_to_assign', 'in_progress', 'paused', 'done'];
+      allow update: if request.resource.data.status in ['scanned', 'waiting_to_assign', 'in_progress', 'paused', 'done'];
+      allow delete: if false;
+    }
+  }
+}
